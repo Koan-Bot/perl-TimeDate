@@ -1,5 +1,16 @@
 use strict;
 use warnings;
+
+# GH#146: strftime() reads its time list as local time (like the list from
+# localtime), so these tests must not depend on the machine's timezone.
+# Pin a non-UTC zone so a UTC-only CI run still catches a gmtime list fed
+# to strftime.  "JST-9" is a POSIX TZ string, understood without zoneinfo.
+BEGIN {
+    $ENV{TZ} = 'JST-9';
+    require POSIX;
+    eval { POSIX::tzset() };
+}
+
 use Test::More;
 use Date::Format qw(time2str strftime);
 use Time::Local qw(timegm);
