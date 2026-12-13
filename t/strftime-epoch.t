@@ -4,6 +4,12 @@ use Test::More;
 use Date::Format qw(time2str strftime);
 use Time::Local qw(timegm);
 
+# Run east of UTC so the results cannot depend on a UTC host (GH#147).
+BEGIN {
+    $ENV{TZ} = 'EET-2';
+    eval { require POSIX; POSIX::tzset() };
+}
+
 # strftime() was missing $me->[9] (epoch timestamp), causing format codes
 # that depend on it (%G, %s) to produce wrong results.
 
